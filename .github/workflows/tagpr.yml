@@ -21,14 +21,7 @@ permissions:
 
 jobs:
   tagpr:
-    runs-on: ubuntu-latest
+    uses: gr1m0h/.github/.github/workflows/tagpr.yml@551392ccb85f6511787ef6f7083940313568a857 # v1.1.14
     permissions:
       contents: write
       pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: Songmu/tagpr@047aec4b6c0ce166f52958b5a97f5a3d927fd65b # v1.22.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
