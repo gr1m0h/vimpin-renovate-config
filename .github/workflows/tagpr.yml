@@ -7,7 +7,7 @@ name: tagpr
 #
 # tagpr creates the vX.Y.Z tag through the GitHub API, so the tag is
 # web-flow signed and satisfies the repo's tag-protection ruleset
-# (required_signatures). The workflow uses GITHUB_TOKEN end-to-end.
+# (required_signatures). The release App authenticates Tagpr.
 #
 # Bump kind is controlled by labels on merged PRs:
 #   tagpr:minor / tagpr:major (default: patch).
@@ -21,7 +21,6 @@ permissions:
 
 jobs:
   tagpr:
-    uses: gr1m0h/.github/.github/workflows/tagpr.yml@b4e9c214a74584003398212135c5718b958faf77 # v1.1.17
-    permissions:
-      contents: write
-      pull-requests: write
+    uses: gr1m0h/.github/.github/workflows/tagpr-app.yml@e9776e6eb2a17c7247e14989266e90e1de51dc2e # v1.1.20
+    secrets:
+      TAGPR_APP_PRIVATE_KEY: ${{ secrets.TAGPR_APP_PRIVATE_KEY }}
