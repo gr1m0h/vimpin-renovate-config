@@ -1,13 +1,7 @@
 name: tagpr
-# Maintains a release PR on every push to main. Merging it cuts the next
-# semver tag and publishes a GitHub Release with auto-generated notes
-# (release = true in .tagpr). This is a Renovate preset repo, so there is
-# nothing to build — consumers pin a released version, e.g.
-# `"extends": ["github>gr1m0h/vimpin-renovate-config#v0.1.0"]` (or a SHA).
-#
-# tagpr creates the vX.Y.Z tag through the GitHub API, so the tag is
-# web-flow signed and satisfies the repo's tag-protection ruleset
-# (required_signatures). The release App authenticates Tagpr.
+# Tagpr updates the release PR on every push to main.
+# Merging the release PR creates the next signed semver tag and a draft.
+# The publish job waits for approval before making the release public.
 #
 # Bump kind is controlled by labels on merged PRs:
 #   tagpr:minor / tagpr:major (default: patch).
@@ -24,3 +18,29 @@ jobs:
     uses: gr1m0h/.github/.github/workflows/tagpr-app.yml@99253f73c48e6c3c4bcafe98ae297b472224268d # v1.1.22
     secrets:
       TAGPR_APP_PRIVATE_KEY: ${{ secrets.TAGPR_APP_PRIVATE_KEY }}
+
+  publish:
+    needs: tagpr
+    if: needs.tagpr.outputs.tag != ''
+    runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      contents: write
+    steps:
+      - uses: cicd-sensor/cicd-sensor-action@2bc31a18949a77cd5f5bd452f24f00fbb507cdf6 # v0.0.41
+        with:
+          enable-html-report: 'false'
+          enable-attestation-artifact: 'false'
+      - name: Publish the Tagpr draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.tagpr.outputs.tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          tag_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq .object.sha)
+          test "$tag_sha" = "$GITHUB_SHA" || exit 1
+          draft=$(gh release view --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft -- "$RELEASE_TAG")
+          if [[ "$draft" == true ]]; then
+            gh release edit --repo "$GITHUB_REPOSITORY" --draft=false -- "$RELEASE_TAG"
+          fi
