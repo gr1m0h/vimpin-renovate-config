@@ -1,5 +1,19 @@
 # Changelog
 
+## [v0.1.3](https://github.com/gr1m0h/vimpin-renovate-config/compare/v0.1.2...v0.1.3) - 2026-12-05
+
+- chore(deps): update songmu/tagpr action to v1.22.0 by @renovate[bot] in https://github.com/gr1m0h/vimpin-renovate-config/pull/20
+- chore(renovate): adopt the shared OSS preset by @gr1m0h in https://github.com/gr1m0h/vimpin-renovate-config/pull/21
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin-renovate-config/pull/24
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin-renovate-config/pull/25
+- chore(deps): update gr1m0h/.github action to v1.1.14 by @renovate[bot] in https://github.com/gr1m0h/vimpin-renovate-config/pull/26
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin-renovate-config/pull/27
+- chore(deps): update gr1m0h/.github action to v1.1.17 by @renovate[bot] in https://github.com/gr1m0h/vimpin-renovate-config/pull/28
+- ci: use the release App for Tagpr by @gr1m0h in https://github.com/gr1m0h/vimpin-renovate-config/pull/30
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin-renovate-config/pull/31
+- chore(deps): update gr1m0h/.github action to v1.1.22 by @renovate[bot] in https://github.com/gr1m0h/vimpin-renovate-config/pull/29
+- ci: require approval before publishing releases by @gr1m0h in https://github.com/gr1m0h/vimpin-renovate-config/pull/32
+
 ## [v0.1.2](https://github.com/gr1m0h/vimpin-renovate-config/compare/v0.1.1...v0.1.2) - 2026-10-23
 
 - ci(security): add pinned weekly security checks by @gr1m0h in https://github.com/gr1m0h/vimpin-renovate-config/pull/17
